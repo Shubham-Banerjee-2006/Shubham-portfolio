@@ -1,177 +1,62 @@
-# SHUBHAM BANERJEE
+# Shubham Banerjee — Cinematic Developer Portfolio 
 
-\<p align="center">
-&#x20; \<br/>
-&#x20; \<strong>SOFTWARE ENGINEER · AI ENTHUSIAST · CREATIVE DEVELOPER\</strong>
-&#x20; \<br/>\<br/>
-&#x20; Building intelligent experiences through code, creativity and technology.
-&#x20; \<br/>\<br/>
-&#x20; \<a href="[https://shubham-portfolio-two-zeta.vercel.app/](https://shubham-portfolio-two-zeta.vercel.app/)">PORTFOLIO\</a>
-&#x20; \&nbsp; · \&nbsp;
-&#x20; \<a href="[https://github.com/Shubham-Banerjee-2006](https://github.com/Shubham-Banerjee-2006)">GITHUB\</a>
-&#x20; \<br/>\<br/>
-&#x20; \<img src="[https://img.shields.io/badge/FOCUS-Artificial_Intelligence-111111?style=flat-square](https://img.shields.io/badge/FOCUS-Artificial_Intelligence-111111?style=flat-square)"/>
-&#x20; \<img src="[https://img.shields.io/badge/DEVELOPMENT-Full_Stack-111111?style=flat-square](https://img.shields.io/badge/DEVELOPMENT-Full_Stack-111111?style=flat-square)"/>
-&#x20; \<img src="[https://img.shields.io/badge/STATUS-Live-111111?style=flat-square](https://img.shields.io/badge/STATUS-Live-111111?style=flat-square)"/>
-&#x20; \<br/>\<br/>
-\</p>
 
----
+Vite (vanilla ES modules) frontend + serverless API.
+GSAP + ScrollTrigger + SplitText · Lenis · Matter.js · Three.js · Anthropic (SHUBHAM AI) · Resend (contact form).
 
-## THE PORTFOLIO
+## What is where
+| Path | Purpose |
+|---|---|
+| `src/data.js` | **Single source of truth** (profile, projects, experience, certificates). Renders the site AND feeds the AI knowledge base. Edit facts here only. |
+| `src/modules/*` | One module per feature: `loader`, `hero`, `hero-gl` (Three.js), `scenes` (all scroll animation), `rope` (pull-cord theme switch), `physics` (Matter.js), `content`, `chat`, `contact`, `nav`, `smooth` |
+| `src/styles/*` | `base.css` (tokens, nav, AI, dialogs), `sections.css`, `art.css` |
+| `api/chat.js` | Streaming LLM endpoint (SSE). Key stays server-side. |
+| `api/contact.js` | Contact form → Resend. |
+| `server.js` | Standalone Node host for the same API (+ serves `dist/`). Use for local API dev or non-Vercel backends. |
+| `public/` | Resume PDF, all 16 certificates (jpg/pdf/thumbs), images, `screens/manifest.json` |
+| `scripts/test-api.mjs` | API tests with mocked Anthropic + Resend |
 
-A personal digital experience designed to showcase my journey as a developer.
-
-More than a collection of projects, this portfolio brings together engineering, interactive design, artificial intelligence and creative problem-solving in one place.
-
-Every element is built around a simple idea:
-
-**Technology should be powerful. Experiences should be memorable.**
-
-\<p align="center">
-&#x20; \<a href="[https://shubham-portfolio-two-zeta.vercel.app/](https://shubham-portfolio-two-zeta.vercel.app/)">
-&#x20;   \<img src="[https://img.shields.io/badge/EXPLORE_THE_EXPERIENCE-Visit_Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white](https://img.shields.io/badge/EXPLORE_THE_EXPERIENCE-Visit_Portfolio-000000?style=for-the-badge\&logo=vercel\&logoColor=white)"/>
-&#x20; \</a>
-\</p>
-
----
-
-## SHUBHAM AI
-
-### A portfolio that can talk.
-
-Meet Shubham AI — my integrated AI-powered personal assistant.
-
-Designed to make exploring my portfolio more interactive, it allows visitors to discover information about my technical background, projects, skills and professional journey through natural conversation.
-
-**Capabilities**
-
-- Conversational portfolio exploration.
-- Project and technology information.
-- Developer background and experience.
-- AI-powered streamed responses.
-- Backend-based AI integration.
-
----
-
-## WHAT MAKES IT DIFFERENT
-
-| EXPERIENCE         | DESCRIPTION                        |
-| :----------------- | :--------------------------------- |
-| Interactive Design | Modern and engaging interface      |
-| Motion Experience  | Smooth animations and transitions  |
-| 3D Visuals         | Immersive visual elements          |
-| AI Integration     | Personal conversational assistant  |
-| Project Showcase   | Dedicated project presentations    |
-| Responsive Layout  | Desktop, tablet and mobile support |
-
----
-
-## TECHNOLOGY STACK
-
-**01 / FRONTEND**
-
-`JavaScript` `HTML5` `CSS3` `Three.js` `GSAP` `Lenis`
-
-**02 / BACKEND & AI**
-
-`Node.js` `Express.js` `Anthropic API` `SSE`
-
-**03 / DEVELOPMENT**
-
-`Git` `GitHub` `VS Code` `Vercel`
-
----
-
-## SYSTEM OVERVIEW
-
-```text
-        VISITOR
-           |
-           v
-    PERSONAL PORTFOLIO
-           |
-           v
-       SHUBHAM AI
-           |
-           v
-      BACKEND API
-           |
-           v
-      AI MODEL API
-           |
-           v
-    STREAMED RESPONSE
-           |
-           v
-    CONVERSATIONAL UI
-```
-
----
-
-## RUN LOCALLY
-
-**Clone the repository**
-
-```bash
-git clone https://github.com/Shubham-Banerjee-2006/Shubham-portfolio.git
-```
-
-**Enter the project directory**
-
-```bash
-cd Shubham-portfolio
-```
-
-**Install dependencies**
-
+## Local setup
 ```bash
 npm install
+cp .env.example .env      # fill in keys (see below)
+npm run api               # terminal 1: API on http://localhost:8787
+npm run dev               # terminal 2: site on http://localhost:5173 (proxies /api)
 ```
+Without keys the site still works: the AI answers portfolio questions offline from `data.js` and the contact form shows an honest error with a mailto fallback (it never fakes success).
 
-**Configure environment variables**
+Try the UI without keys: `node scripts/mock-upstreams.mjs` then run `npm run api` with `ANTHROPIC_API_URL=http://localhost:9911/anthropic RESEND_API_URL=http://localhost:9911/resend ANTHROPIC_API_KEY=x RESEND_API_KEY=x`.
 
-Create a `.env` file using the project's environment variable template and configure the required AI credentials.
+## Keys
+- **Anthropic**: create a key at console.anthropic.com → `ANTHROPIC_API_KEY`. Model via `ANTHROPIC_MODEL` (default `claude-sonnet-5-5`).
+- **Resend**: create a key at resend.com → `RESEND_API_KEY`. With the default sender `onboarding@resend.dev`, Resend only delivers to **the email of your Resend account**, so either sign up with the address in `CONTACT_TO`, or verify a domain in Resend and set `CONTACT_FROM="Portfolio <hello@yourdomain>"`.
+- Optional **Upstash Redis** (`UPSTASH_REDIS_REST_URL/TOKEN`) for rate limits shared across serverless instances (otherwise per-instance memory).
 
-**Start the development server**
-
+## Production build / test
 ```bash
-npm run dev
+npm run build      # outputs dist/
+npm run preview    # preview build
+npm run test:api   # 20 API tests (mocked upstreams, no keys needed)
+npm start          # serve dist/ + API from one Node process
 ```
 
-Use the actual development command configured in your `package.json`.
+## Deploy on Vercel (frontend + API together — recommended)
+1. Push this folder to GitHub.
+2. vercel.com → Add New Project → import the repo. Framework: *Other/Vite*; build `npm run build`, output `dist` (already in `vercel.json`).
+3. Settings → Environment Variables: add `ANTHROPIC_API_KEY`, `RESEND_API_KEY`, `CONTACT_TO`, (`CONTACT_FROM`, `ANTHROPIC_MODEL` optional). Redeploy.
+4. Open `https://<your-site>/api/chat` in a browser: `POST only` confirms the function is live. Send a message from the contact form and check your inbox.
 
----
+`vercel.json` also sets a strict Content-Security-Policy, caching and security headers, and `maxDuration` 60s for streaming.
 
-## THE DEVELOPER
+## Deploy the backend separately (Render / Railway / Fly / VPS)
+1. New Web Service from the repo. Build: `npm install`. Start: `npm start`. Add the env vars above.
+2. Set `ALLOWED_ORIGIN=https://your-frontend-domain` on the backend.
+3. On the frontend host (static), proxy `/api/*` to the backend (Vercel rewrite: `{"source":"/api/(.*)","destination":"https://your-backend/api/$1"}`) — no frontend code change needed.
 
-### Shubham Banerjee
+## Adding real project screenshots
+Drop `cosmos.webp` etc. into `public/screens/` and list them in `public/screens/manifest.json`, e.g. `{"cosmos":"cosmos.webp"}` (keys = project ids in `data.js`). They replace the generated artwork in the case studies automatically.
 
-Computer Science & Engineering
-Asansol Engineering College
-
-I am passionate about building practical software solutions, exploring artificial intelligence and transforming ideas into meaningful digital experiences.
-
-**Areas of Interest**
-
-- Artificial Intelligence & Machine Learning
-- Data Analytics
-- Python Development
-- Full-Stack Engineering
-- Intelligent Applications
-
----
-
-## CONNECT
-
-\<p align="center">   \<a href="[https://github.com/Shubham-Banerjee-2006](https://github.com/Shubham-Banerjee-2006)">     \<img src="[https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge\&logo=github\&logoColor=white)"/>   \</a>   \<a href="[https://shubham-portfolio-two-zeta.vercel.app/](https://shubham-portfolio-two-zeta.vercel.app/)">     \<img src="[https://img.shields.io/badge/PORTFOLIO-000000?style=for-the-badge&logo=vercel&logoColor=white](https://img.shields.io/badge/PORTFOLIO-000000?style=for-the-badge\&logo=vercel\&logoColor=white)"/>   \</a> \</p>
-
----
-
-\<p align="center">
-&#x20; \<strong>THINK · BUILD · CREATE · INNOVATE\</strong>
-&#x20; \<br/>\<br/>
-&#x20; \<sub>Designed & developed by Shubham Banerjee\</sub>
-&#x20; \<br/>
-&#x20; \<sub>© 2027 All Rights Reserved.\</sub>
-\</p>
+## Notes
+- Certificates: four featured ones are flagged with `f:` in `src/data.js`; add a `verify: "https://…"` to any certificate to show a "Verify online" button.
+- Cursor: the system cursor is used everywhere (no custom cursor).
+- `prefers-reduced-motion` disables Lenis, pinned/scrubbed scenes, the loader sequence and the Three.js animation loop.
