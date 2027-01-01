@@ -1,4 +1,5 @@
-# Shubham Banerjee — Cinematic Developer Portfolio 3.0
+# Shubham Banerjee — Cinematic Developer Portfolio 
+
 
 Vite (vanilla ES modules) frontend + serverless API.
 GSAP + ScrollTrigger + SplitText · Lenis · Matter.js · Three.js · Anthropic (SHUBHAM AI) · Resend (contact form).
